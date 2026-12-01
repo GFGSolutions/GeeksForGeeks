@@ -1,0 +1,30 @@
+// User template for C++
+
+class Solution {
+public:
+    bool dfs(int node, int parent, vector<int>& visited,
+             vector<vector<int>>& adj) {
+        visited[node] = 1;
+        for (int neighbor : adj[node]) {
+            if (!visited[neighbor]) {
+                if (dfs(neighbor, node, visited, adj))
+                    return true;
+            }
+            else if (neighbor != parent) {
+                return true;
+            }
+        }
+        return false;
+    }
+    bool isCycle(vector<vector<int>>& adj) {
+        int V = adj.size();
+        vector<int> visited(V, 0);
+        for (int i = 0; i < V; i++) {
+            if (!visited[i]) {
+                if (dfs(i, -1, visited, adj))
+                    return true;
+            }
+        }
+        return false;
+    }
+};
