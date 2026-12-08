@@ -1,0 +1,26 @@
+// User template for C++
+
+class Solution {
+  public:
+    int primMST(vector<vector<vector<int>>> &adj) {
+      int n = adj.size();
+      int weightMST = 0;
+      vector<bool> visited(n, false);
+      priority_queue<pair<int, int>, vector<pair<int, int>>,greater<pair<int, int>>>pq;
+      pq.push({0, 0});
+      while (!pq.empty()) {
+        int wt = pq.top().first, node = pq.top().second;
+        pq.pop();
+        if (visited[node])
+          continue;
+        visited[node] = true;
+        weightMST += wt;
+        for (auto &it : adj[node]) {
+          if (!visited[it[0]]) {
+            pq.push({it[1], it[0]});
+          }
+        }
+      }
+      return weightMST;
+    }
+};
