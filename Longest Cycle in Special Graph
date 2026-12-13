@@ -1,0 +1,31 @@
+// User template for C++
+
+class Solution {
+  public:
+    int longestCycle(vector<vector<int>>& adj) {
+        int v = adj.size();
+        vector<int> depth(v, 0);
+        vector<int> state(v, 0);
+        int maxLen = -1;
+        function<void(int, int)> dfs = [&](int u, int d) {
+            state[u] = 1;
+            depth[u] = d;
+            for (auto it : adj[u]) {
+                if (state[it] == 0) {
+                    dfs(it, d + 1);
+                }
+                else if (state[it] == 1) {
+                    int currDepth = d - depth[it] + 1;
+                    maxLen = max(maxLen, currDepth);
+                }
+            }
+            state[u] = 2;
+        };
+        for (int i = 0; i < v; i++) {
+            if (state[i] == 0) {
+                dfs(i, 0);
+            }
+        }
+        return maxLen;
+    }
+};
