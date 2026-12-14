@@ -1,0 +1,25 @@
+// User template for C++
+
+class Solution {
+  public:
+    int nodeLevel(vector<vector<int>>& adj, int x) {
+        int n = adj.size();
+        if (x < 0 || x >= n) return -1;
+        vector<int> level(n, -1);
+        queue<int> q;
+        level[0] = 0;
+        q.push(0);
+        while (!q.empty()) {
+            int u = q.front();
+            q.pop();
+            if (u == x) return level[u];
+            for (int v : adj[u]) {
+                if (level[v] == -1) {
+                    level[v] = level[u] + 1;
+                    q.push(v);
+                }
+            }
+        }
+        return -1;
+    }
+};
