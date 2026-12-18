@@ -1,0 +1,46 @@
+// User template for C++
+
+class Solution {
+  public:
+    vector<int> shortestPath(vector<vector<vector<int>>> &adj, int src, int dest) {
+        int n = adj.size();
+        vector<int> dist(n+1, INT_MAX);
+        vector<int> parent(n+1, 0);
+        for(int i = 1; i<= n ; i++){
+            parent[i] = i;
+        }
+        dist[dest] = 0;
+        priority_queue<pair<int, int>, vector<pair<int, int>>, greater<pair<int, int>>> pq;
+        pq.push({0, dest});
+        while(!pq.empty()){
+            auto temp = pq.top();
+            int node = temp.second;
+            int weight = temp.first;
+            pq.pop();
+            if (weight > dist[node]) continue;
+            if(dist[node] != INT_MAX){
+                for(auto it: adj[node-1]){
+                    int adjNode = it[0];
+                    int w = it[1];
+                    if(w + weight < dist[adjNode]){
+                        dist[adjNode] = w + weight;
+                        pq.push({w + weight, adjNode});
+                        parent[adjNode] = node;
+                    }
+                    else if(w + weight == dist[adjNode] && node < parent[adjNode]){
+                        parent[adjNode] = node;
+                    }
+                }
+            }
+        }
+        if(dist[src] == INT_MAX) return {-1};
+        int node = src;
+        vector<int> ans;
+        while(parent[node] != node){
+            ans.push_back(node);
+            node = parent[node];
+        }
+        ans.push_back(dest);
+        return ans;
+    }
+};
