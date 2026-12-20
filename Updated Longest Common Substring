@@ -1,0 +1,24 @@
+// User template for C++
+
+class Solution {
+  public:
+    int longCommSubstr(string& s1, string& s2) {
+        int m = s1.size(), n = s2.size();
+        if (m == 0 || n == 0) return 0;
+        vector<int> prev(n + 1, 0), curr(n + 1, 0);
+        int ans = 0;
+        for (int i = 1; i <= m; i++) {
+            for (int j = 1; j <= n; j++) {
+                if (s1[i - 1] == s2[j - 1]) {
+                    curr[j] = prev[j - 1] + 1;
+                    ans = max(ans, curr[j]);
+                } else {
+                    curr[j] = 0;
+                }
+            }
+            prev = curr;
+            fill(curr.begin(), curr.end(), 0);
+        }
+        return ans;
+    }
+};
