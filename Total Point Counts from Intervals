@@ -1,0 +1,20 @@
+// User template for C++
+
+class Solution {
+  public:
+    vector<int> pointCounts(int n, vector<vector<int>> &intervals) {
+        vector<int> result(n, 0);
+        for(int i = 0; i < intervals.size(); i++){
+            if(intervals[i][1]+1 < n){
+                result[intervals[i][1]+1] += -1*(intervals[i][2]);
+            }
+            result[intervals[i][0]] += intervals[i][2];
+        }
+        for(int i = 0; i < result.size(); i++){
+            if(i > 0){
+                result[i] += result[i-1];
+            }
+        }
+        return result;
+    }
+};
