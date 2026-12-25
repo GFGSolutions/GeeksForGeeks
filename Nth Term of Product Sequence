@@ -1,0 +1,39 @@
+// User template for C++
+
+class Solution {
+  public:
+    long long power(long long x, long long y, long long p) {
+        long long res = 1;
+        x = x % p;
+        while (y > 0) {
+            if (y & 1)
+                res = (res * x) % p;
+            y = y >> 1;
+            x = (x * x) % p;
+        }
+        return res;
+    }
+    int findNthTerm(int n, vector<int>& arr) {
+        const int MOD = 1000000007;
+        int k = arr.size();
+        if (n < k) return arr[n] % MOD;
+        vector<long long> window(k);
+        long long prod = 1;
+        for (int i = 0; i < k; i++) {
+            window[i] = arr[i] % MOD;
+            prod = (prod * window[i]) % MOD;
+        }
+        long long current = prod;
+        int front = 0;
+        for (int i = k; i < n; i++) {
+            long long oldest = window[front];
+            long long inv = power(oldest, MOD - 2, MOD);
+            prod = (prod * inv) % MOD;
+            prod = (prod * current) % MOD;
+            window[front] = current;
+            front = (front + 1) % k;
+            current = prod;
+        }
+        return current;
+    }
+};
