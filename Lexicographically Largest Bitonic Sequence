@@ -1,0 +1,28 @@
+// User template for C++
+
+class Solution {
+  public:
+    vector<int> bitonicArray(int n, int l, int r) {
+        vector<int>ans;
+        int max_ele= (2*(r-l))+1;
+        if(n>max_ele) return {-1};
+        int cnt = r-l+1;
+        int right_ele = cnt-1;
+        int left_ele = 2;
+        for(int i=2;i<=cnt;i++){
+            left_ele = i;
+            if(left_ele+right_ele>=n) break;
+        }
+        for(int i=r-left_ele+1;i<=r;i++){
+            ans.push_back(i);
+            n--;
+        }
+        int i = r-1;
+        while(n){
+            ans.push_back(i);
+            i--;
+            n--;
+        }
+        return ans;
+    }
+};
